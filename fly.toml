@@ -1,0 +1,19 @@
+# Change this to a unique, hard-to-guess name (it becomes NAME.fly.dev)
+app = "CHANGE-ME-unique-onion-wisp"
+primary_region = "ams"
+
+[build]
+  # uses the Dockerfile in this folder
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Keep one machine running so Tor stays bootstrapped. Stopping/starting
+  # machines would force a ~30-60s Tor bootstrap on every wake-up.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
